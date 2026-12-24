@@ -20,7 +20,7 @@
   --green: #17513a;
   --deep: #12392a;
   --white: #f6faf5;
-  --gold: #d9b865;
+  --gold: #e9be55;
   --serif: Lora, Georgia, serif;
   --sans: "Instrument Sans", system-ui, sans-serif;
 }
@@ -33,57 +33,65 @@ body { background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--san
 .pita span { padding-right: 3rem; }
 @keyframes jalan { to { transform: translateX(-50%); } }
 
-.halaman { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.125rem 3rem; }
+/* Bidang madu + roset, dari dinding dan kisi masjid di video */
+.kepala { position: relative; overflow: hidden; isolation: isolate; background: var(--gold); padding: 1.75rem 1.125rem 2rem; }
+.kepala::before {
+  content: ""; position: absolute; z-index: -1; width: 32rem; aspect-ratio: 1; right: -15.5rem; top: -9rem;
+  background: url(img/roset.svg) center / contain no-repeat; animation: putar 240s linear infinite;
+}
+@keyframes putar { to { transform: rotate(1turn); } }
+.isi { max-width: 32rem; margin: 0 auto; }
 
 /* Angka 89 berisi foto-foto festival tahun lalu */
 .angka {
   font: 700 clamp(12rem, 62vw, 19rem)/.86 var(--serif);
-  letter-spacing: -.055em;
-  margin-left: -.03em;
-  font-variant-numeric: lining-nums;
-  color: transparent;
-  background: var(--green) url(img/mosaik.jpg) 50% 35% / 125% auto;
+  letter-spacing: -.055em; margin-left: -.03em; font-variant-numeric: lining-nums;
+  color: transparent; background: var(--green) url(img/mosaik.jpg) 50% 35% / 125% auto;
   -webkit-background-clip: text; background-clip: text;
-  filter: saturate(1.25) contrast(1.1);
-  padding-bottom: .06em;
+  filter: saturate(1.25) contrast(1.1); padding-bottom: .06em;
 }
 h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing: -.015em; text-wrap: balance; margin-top: .5rem; }
-.yayasan { color: var(--soft); margin-top: .5rem; }
-.ajakan { margin: 2rem 0 .875rem; font-weight: 600; }
+.yayasan { margin-top: .5rem; font-weight: 500; }
 
-.lomba { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.daftar { background: var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto; padding: 1.75rem 1.125rem 3rem; }
+.ajakan { margin-bottom: .875rem; font: 600 1.375rem/1.2 var(--serif); }
+.lomba { list-style: none; padding: 0; display: grid; gap: .875rem; }
 .kartu {
-  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
-  padding: 9.25rem 1.125rem 1.125rem; border-radius: 14px; overflow: hidden; isolation: isolate;
-  background: var(--deep); color: var(--white); text-decoration: none;
+  display: block; border-radius: 14px; overflow: hidden; color: var(--white); text-decoration: none;
+  background: var(--deep) url(img/kisi-gelap.svg) 100% 100% / 7.5rem auto;
 }
-.kartu img { transform-origin: 50% 0; position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 11.5rem; object-fit: cover; object-position: var(--fokus, 50% 50%); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.kartu::before { content: ""; position: absolute; inset: 5.5rem 0 auto; height: 6.1rem; z-index: -1; background: linear-gradient(to top, var(--deep) 12%, rgb(18 57 42 / .72) 45%, rgb(18 57 42 / 0)); }
+/* Foto dan gradasinya satu wadah, jadi foto bisa membesar tanpa keluar batas */
+.foto { position: relative; height: var(--tinggi, 11.5rem); overflow: hidden; }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fokus, 50% 50%); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.foto::after { content: ""; position: absolute; inset: 45% 0 -1px; background: linear-gradient(to top, var(--deep) 4%, rgb(18 57 42 / .7) 42%, rgb(18 57 42 / 0)); }
+.teks { position: relative; margin-top: -2.25rem; padding: 0 1.125rem 1.125rem; background: linear-gradient(to right, var(--deep) 55%, rgb(18 57 42 / 0)) 0 2.25rem no-repeat; }
 .kartu h2 { font: 600 2.125rem/1.1 var(--serif); letter-spacing: -.01em; }
-.kartu .jenjang { font-weight: 500; color: var(--gold); }
+.jenjang { font-weight: 600; color: var(--gold); }
 .baris { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .375rem; }
-.aturan { font-size: .9375rem; line-height: 1.4; max-width: 17rem; }
-.tombol { flex: none; background: var(--white); color: var(--deep); font-weight: 600; padding: .625rem 1.125rem; border-radius: 99px; }
-.tutup .tombol { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px rgb(246 250 245 / .55); font-weight: 500; font-size: .875rem; }
-a.kartu:hover img { transform: scale(1.04); }
-a.kartu:active { transform: scale(.985); }
+.aturan { font-size: .9375rem; line-height: 1.4; text-wrap: balance; }
+.tombol { flex: none; background: var(--gold); color: var(--deep); font-weight: 600; padding: .625rem 1.25rem; border-radius: 99px; transition: background-color .25s; }
+.tutup .tombol { background: var(--deep); color: var(--white); box-shadow: inset 0 0 0 1px rgb(246 250 245 / .55); font-weight: 500; font-size: .875rem; }
+@media (hover: hover) {
+  a.kartu:hover img { transform: scale(1.05); }
+  a.kartu:hover .tombol { background: var(--white); }
+}
 a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-
-.catatan { margin-top: 1.5rem; color: var(--soft); font-size: .9375rem; max-width: 30rem; }
+.catatan { margin-top: 1.25rem; font-size: .9375rem; background: var(--paper); border-radius: 10px; padding: .75rem .875rem; }
 
 @media (min-width: 60rem) {
-  .halaman { max-width: 72rem; padding: 3rem 2.5rem 4rem; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
-  .kepala { position: sticky; top: 3rem; }
-  .angka { font-size: clamp(17rem, 27vw, 23rem); }
-  .kartu { padding-top: 11.25rem; }
-  .kartu img { height: 13.5rem; }
-  .kartu::before { top: 7.5rem; }
-  h1 { font-size: 2.75rem; }
-  .ajakan { margin-top: 0; }
+  .halaman { display: grid; grid-template-columns: 47fr 53fr; }
+  .kepala { position: sticky; top: 0; height: 100vh; display: grid; align-content: center; padding: 2rem; }
+  .kepala::before { width: 50rem; right: -25rem; top: -14rem; }
+  .kepala .isi { max-width: 30rem; }
+  .daftar { padding: 3.5rem 3rem 4rem; }
+  .daftar .isi { max-width: 38rem; }
+  .angka { font-size: clamp(15rem, 25vw, 22rem); }
+  h1 { font-size: clamp(2.25rem, 3.1vw, 2.875rem); }
+  .foto { --tinggi: 14rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pita div { animation: none; }
-  .kartu img { transition: none; }
+  .pita div, .kepala::before { animation: none; }
+  .foto img { transition: none; }
 }
 </style>
 </head>
@@ -91,17 +99,17 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 <div class="pita" aria-hidden="true"><div id="pita"></div></div>
 
 <main class="halaman">
-  <header class="kepala">
+  <header class="kepala"><div class="isi">
     <div class="angka" aria-hidden="true">89</div>
     <h1>Lomba Festival Milad Ma'ahid ke-89</h1>
     <p class="yayasan">Yayasan Pendidikan Islam Ma'ahid Kudus</p>
-  </header>
+  </div></header>
 
-  <section>
+  <section class="daftar"><div class="isi">
     <p class="ajakan">Pilih lomba untuk mendaftar</p>
     <ul class="lomba" id="lomba"></ul>
     <p class="catatan">Pendaftaran diisi oleh pendamping. Link grup WhatsApp lomba muncul setelah formulir terkirim.</p>
-  </section>
+  </div></section>
 </main>
 
 <script src="links.js"></script>
@@ -117,10 +125,10 @@ document.getElementById("lomba").innerHTML = LOMBA.map(l => {
   const link = (FORM[l.id] || "").trim();
   const [buka, tutup] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : [`<div class="kartu tutup"`, "</div>"];
   return `<li>${buka} style="--fokus:${l.fokus}">
-    <img src="img/${l.id}.jpg" alt="">
-    <h2>${l.nama}</h2>
+    <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
+    <div class="teks"><h2>${l.nama}</h2>
     <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
-    <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${link ? "Daftar" : "Segera dibuka"}</span></div>
+    <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${link ? "Daftar" : "Segera dibuka"}</span></div></div>
   ${tutup}</li>`;
 }).join("");
 
