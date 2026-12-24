@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Lomba Festival Milad Ma'ahid ke-89</title>
+<meta name="description" content="Daftar LCC, Futsal, Tahfidz, dan Lomba Da'i Cilik di Lomba Festival Milad Ma'ahid ke-89, Yayasan Pendidikan Islam Ma'ahid Kudus.">
+<meta property="og:title" content="Pendaftaran Lomba Festival Milad Ma'ahid ke-89">
+<meta property="og:description" content="LCC SMP/MTs. Futsal, Tahfidz, dan Lomba Da'i Cilik SD/MI.">
+<meta name="theme-color" content="#12392a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312392a'/><text x='16' y='22' font-family='Georgia' font-weight='700' font-size='17' fill='%23f2f6f1' text-anchor='middle'>89</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #e8efe8;
+  --ink: #12291f;
+  --soft: #40574b;
+  --green: #17513a;
+  --deep: #12392a;
+  --white: #f6faf5;
+  --gold: #d9b865;
+  --serif: Lora, Georgia, serif;
+  --sans: "Instrument Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+
+/* Pita berjalan, diambil dari video */
+.pita { background: var(--deep); color: var(--white); overflow: hidden; white-space: nowrap; font-size: .8125rem; font-weight: 500; padding: .55rem 0; }
+.pita div { display: inline-flex; animation: jalan 40s linear infinite; }
+.pita span { padding-right: 3rem; }
+@keyframes jalan { to { transform: translateX(-50%); } }
+
+.halaman { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1.125rem 3rem; }
+
+/* Angka 89 berisi foto-foto festival tahun lalu */
+.angka {
+  font: 700 clamp(12rem, 62vw, 19rem)/.86 var(--serif);
+  letter-spacing: -.055em;
+  margin-left: -.03em;
+  font-variant-numeric: lining-nums;
+  color: transparent;
+  background: var(--green) url(img/mosaik.jpg) 50% 35% / 125% auto;
+  -webkit-background-clip: text; background-clip: text;
+  filter: saturate(1.25) contrast(1.1);
+  padding-bottom: .06em;
+}
+h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing: -.015em; text-wrap: balance; margin-top: .5rem; }
+.yayasan { color: var(--soft); margin-top: .5rem; }
+.ajakan { margin: 2rem 0 .875rem; font-weight: 600; }
+
+.lomba { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.kartu {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 9.25rem 1.125rem 1.125rem; border-radius: 14px; overflow: hidden; isolation: isolate;
+  background: var(--deep); color: var(--white); text-decoration: none;
+}
+.kartu img { transform-origin: 50% 0; position: absolute; inset: 0 0 auto; z-index: -2; width: 100%; height: 11.5rem; object-fit: cover; object-position: var(--fokus, 50% 50%); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.kartu::before { content: ""; position: absolute; inset: 5.5rem 0 auto; height: 6.1rem; z-index: -1; background: linear-gradient(to top, var(--deep) 12%, rgb(18 57 42 / .72) 45%, rgb(18 57 42 / 0)); }
+.kartu h2 { font: 600 2.125rem/1.1 var(--serif); letter-spacing: -.01em; }
+.kartu .jenjang { font-weight: 500; color: var(--gold); }
+.baris { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .375rem; }
+.aturan { font-size: .9375rem; line-height: 1.4; max-width: 17rem; }
+.tombol { flex: none; background: var(--white); color: var(--deep); font-weight: 600; padding: .625rem 1.125rem; border-radius: 99px; }
+.tutup .tombol { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1px rgb(246 250 245 / .55); font-weight: 500; font-size: .875rem; }
+a.kartu:hover img { transform: scale(1.04); }
+a.kartu:active { transform: scale(.985); }
+a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+.catatan { margin-top: 1.5rem; color: var(--soft); font-size: .9375rem; max-width: 30rem; }
+
+@media (min-width: 60rem) {
+  .halaman { max-width: 72rem; padding: 3rem 2.5rem 4rem; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+  .kepala { position: sticky; top: 3rem; }
+  .angka { font-size: clamp(17rem, 27vw, 23rem); }
+  .kartu { padding-top: 11.25rem; }
+  .kartu img { height: 13.5rem; }
+  .kartu::before { top: 7.5rem; }
+  h1 { font-size: 2.75rem; }
+  .ajakan { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pita div { animation: none; }
+  .kartu img { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="pita" aria-hidden="true"><div id="pita"></div></div>
+
+<main class="halaman">
+  <header class="kepala">
+    <div class="angka" aria-hidden="true">89</div>
+    <h1>Lomba Festival Milad Ma'ahid ke-89</h1>
+    <p class="yayasan">Yayasan Pendidikan Islam Ma'ahid Kudus</p>
+  </header>
+
+  <section>
+    <p class="ajakan">Pilih lomba untuk mendaftar</p>
+    <ul class="lomba" id="lomba"></ul>
+    <p class="catatan">Pendaftaran diisi oleh pendamping. Link grup WhatsApp lomba muncul setelah formulir terkirim.</p>
+  </section>
+</main>
+
+<script src="links.js"></script>
+<script>
+const LOMBA = [
+  { id: "lcc", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak. Boleh kirim beberapa tim.", fokus: "50% 72%" },
+  { id: "futsal", nama: "Futsal", ket: "Turnamen Futsal", jenjang: "SD/MI", aturan: "Maksimal 10 pemain per tim, 2 tim per lembaga.", fokus: "50% 45%" },
+  { id: "tahfidz", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%" },
+  { id: "dai", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
+];
+
+document.getElementById("lomba").innerHTML = LOMBA.map(l => {
+  const link = (FORM[l.id] || "").trim();
+  const [buka, tutup] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : [`<div class="kartu tutup"`, "</div>"];
+  return `<li>${buka} style="--fokus:${l.fokus}">
+    <img src="img/${l.id}.jpg" alt="">
+    <h2>${l.nama}</h2>
+    <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
+    <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${link ? "Daftar" : "Segera dibuka"}</span></div>
+  ${tutup}</li>`;
+}).join("");
+
+document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span>".repeat(16);
+</script>
+</body>
+</html>
