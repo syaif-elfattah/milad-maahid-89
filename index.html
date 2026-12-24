@@ -136,14 +136,12 @@ const LOMBA = [
 ];
 
 // Jadwal dalam WIB. Tutup = awal 16 Januari, jadi 15 Januari masih bisa mendaftar seharian.
-const BUKA = new Date("2026-12-25T00:00:00+07:00");
 const TUTUP = new Date("2027-01-16T00:00:00+07:00");
 
 function tampilkan(kini) {
-  const belum = kini < BUKA, selesai = kini >= TUTUP;
+  const selesai = kini >= TUTUP;
   const sisa = Math.ceil((TUTUP - kini) / 864e5);
   document.getElementById("ajakan").textContent =
-    belum ? "Pendaftaran dibuka 25 Desember" :
     selesai ? "Pendaftaran sudah ditutup" :
     sisa === 1 ? "Hari ini hari terakhir mendaftar" :
     sisa <= 7 ? `Pilih lomba, tinggal ${sisa} hari lagi` : "Pilih lomba untuk mendaftar";
@@ -151,8 +149,8 @@ function tampilkan(kini) {
   document.getElementById("kuota").hidden = selesai;
 
   document.getElementById("lomba").innerHTML = LOMBA.map(l => {
-    const link = belum || selesai ? "" : (FORM[l.id] || "").trim();
-    const label = link ? "Daftar" : belum ? "Dibuka 25 Des" : selesai ? "Ditutup" : "Segera dibuka";
+    const link = selesai ? "" : (FORM[l.id] || "").trim();
+    const label = link ? "Daftar" : selesai ? "Ditutup" : "Segera dibuka";
     const [awal, akhir] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : ['<div class="kartu tutup"', "</div>"];
     return `<li>${awal} style="--fokus:${l.fokus}">
       <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
