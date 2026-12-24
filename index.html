@@ -34,17 +34,23 @@ body { background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--san
 @keyframes jalan { to { transform: translateX(-50%); } }
 
 /* Bidang madu + roset, dari dinding dan kisi masjid di video */
-.kepala { position: relative; overflow: hidden; isolation: isolate; background: var(--gold); padding: 1.75rem 1.125rem 2rem; }
+/* Layar pembuka penuh. Ia diam di tempat, lalu daftar lomba naik menutupinya.
+   Bila isinya lebih tinggi dari layar, ia baru diam setelah bagian bawahnya terlihat. */
+.kepala {
+  position: sticky; top: min(0px, calc(100vh - var(--tinggi-kepala, 0px))); top: min(0px, calc(100svh - var(--tinggi-kepala, 0px)));
+  min-height: calc(100vh - 2.35rem); min-height: calc(100svh - 2.35rem); display: grid; align-items: center;
+  overflow: hidden; isolation: isolate; background: var(--gold); padding: 1.5rem 1.125rem;
+}
 .kepala::before {
   content: ""; position: absolute; z-index: -1; width: 32rem; aspect-ratio: 1; right: -15.5rem; top: -9rem;
   background: url(img/roset.svg) center / contain no-repeat; animation: putar 240s linear infinite;
 }
 @keyframes putar { to { transform: rotate(1turn); } }
-.isi { max-width: 32rem; margin: 0 auto; }
+.isi { width: 100%; max-width: 32rem; margin: 0 auto; }
 
 /* Angka 89 berisi foto-foto festival tahun lalu */
 .angka {
-  font: 700 clamp(12rem, 62vw, 19rem)/.86 var(--serif);
+  font: 700 clamp(9.5rem, min(66vw, 50vh - 7rem), 22rem)/.86 var(--serif);
   letter-spacing: -.055em; margin-left: -.03em; font-variant-numeric: lining-nums;
   color: transparent; background: var(--green) url(img/mosaik.jpg) 50% 35% / 125% auto;
   -webkit-background-clip: text; background-clip: text;
@@ -62,7 +68,7 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 .kuota { margin-top: .75rem; max-width: 22rem; text-wrap: balance; }
 .kuota strong { font-weight: 600; }
 
-.daftar { background: var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto; padding: 1.75rem 1.125rem 3rem; }
+.daftar { position: relative; background: var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto; padding: 1.75rem 1.125rem 3rem; }
 .ajakan { margin-bottom: .875rem; font: 600 1.375rem/1.2 var(--serif); }
 .lomba { list-style: none; padding: 0; display: grid; gap: .875rem; }
 .kartu {
@@ -87,26 +93,25 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .catatan { margin-top: 1.25rem; font-size: .9375rem; background: var(--paper); border-radius: 10px; padding: .75rem .875rem; }
 
-.ke-lomba { display: none; }
+.ke-lomba {
+  display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.25rem; padding: .875rem 1.5rem; border-radius: 99px;
+  background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none; transition: background-color .25s;
+}
+.ke-lomba:hover { background: var(--green); }
+.ke-lomba:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* Laptop: layar pembuka penuh, lalu daftar lomba 2 x 2 naik menutupinya */
 @media (min-width: 60rem) {
-  .kepala { min-height: calc(100vh - 2.35rem); min-height: calc(100svh - 2.35rem); display: grid; align-items: center; padding: 2rem clamp(2.5rem, 5vw, 6rem); }
+  .kepala { padding: 2rem clamp(2.5rem, 5vw, 6rem); }
   .kepala::before { width: max(56rem, 62vw); right: 0; top: 50%; margin: calc(max(56rem, 62vw) / -2) calc(max(56rem, 62vw) / -2) 0 0; }
   .kepala .isi { width: 100%; max-width: 98rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 6rem); align-items: center; }
   .angka { font-size: min(41vw, 88vh, 46rem); margin-left: -.04em; padding-right: .08em; }
   .judul { max-width: 36rem; }
   h1 { font-size: clamp(2.25rem, 3.7vw, 3.75rem); line-height: 1.1; margin-top: 0; }
   .yayasan { margin-top: .875rem; font-size: 1.125rem; }
-  .ke-lomba {
-    display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.5rem; padding: .875rem 1.5rem; border-radius: 99px;
-    background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none; transition: background-color .25s;
-  }
-  .ke-lomba:hover { background: var(--green); }
-  .ke-lomba:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
   .daftar {
-    position: relative; min-height: 100vh; display: grid; align-items: center; padding: 3rem clamp(2.5rem, 5vw, 6rem);
+    min-height: 100vh; display: grid; align-items: center; padding: 3rem clamp(2.5rem, 5vw, 6rem);
     background: linear-gradient(var(--paper) 45%, rgb(232 239 232 / 0)) 0 0 / 100% 20rem no-repeat, var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto;
   }
   .daftar .isi { width: 100%; max-width: 78rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; align-items: end; }
@@ -122,10 +127,7 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .kartu h2 { margin-bottom: .25rem; }
   .baris { flex: 1; flex-direction: column; align-items: flex-start; margin-top: .75rem; }
 }
-@media (min-width: 60rem) and (min-height: 36rem) {
-  .kepala { position: sticky; top: 0; }
-}
-@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -197,6 +199,10 @@ function tampilkan(kini) {
 tampilkan(new Date());
 
 document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span><span>Kuota terbatas</span>".repeat(8);
+
+// Tinggi layar pembuka, dipakai untuk menentukan kapan ia mulai diam
+const kepala = document.querySelector(".kepala");
+new ResizeObserver(() => kepala.style.setProperty("--tinggi-kepala", kepala.offsetHeight + "px")).observe(kepala);
 </script>
 </body>
 </html>
