@@ -59,6 +59,9 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 .jadwal dt { font-size: .8125rem; }
 .jadwal dd { margin: 0; font: 600 1.25rem/1.25 var(--serif); color: var(--gold); white-space: nowrap; }
 
+.kuota { margin-top: .75rem; }
+.kuota strong { font-weight: 600; }
+
 .daftar { background: var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto; padding: 1.75rem 1.125rem 3rem; }
 .ajakan { margin-bottom: .875rem; font: 600 1.375rem/1.2 var(--serif); }
 .lomba { list-style: none; padding: 0; display: grid; gap: .875rem; }
@@ -113,6 +116,7 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
       <div><dt>Pendaftaran dibuka</dt><dd><time datetime="2026-12-25">25 Des 2026</time></dd></div>
       <div><dt>Paling lambat</dt><dd><time datetime="2027-01-15">15 Jan 2027</time></dd></div>
     </dl>
+    <p class="kuota" id="kuota"><strong>Kuota terbatas.</strong> Ayo daftar lebih awal.</p>
   </div></header>
 
   <section class="daftar"><div class="isi">
@@ -144,6 +148,8 @@ function tampilkan(kini) {
     sisa === 1 ? "Hari ini hari terakhir mendaftar" :
     sisa <= 7 ? `Pilih lomba, tinggal ${sisa} hari lagi` : "Pilih lomba untuk mendaftar";
 
+  document.getElementById("kuota").hidden = selesai;
+
   document.getElementById("lomba").innerHTML = LOMBA.map(l => {
     const link = belum || selesai ? "" : (FORM[l.id] || "").trim();
     const label = link ? "Daftar" : belum ? "Dibuka 25 Des" : selesai ? "Ditutup" : "Segera dibuka";
@@ -158,7 +164,7 @@ function tampilkan(kini) {
 }
 tampilkan(new Date());
 
-document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span>".repeat(8);
+document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span><span>Kuota terbatas</span>".repeat(8);
 </script>
 </body>
 </html>
