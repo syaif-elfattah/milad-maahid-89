@@ -87,16 +87,46 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .catatan { margin-top: 1.25rem; font-size: .9375rem; background: var(--paper); border-radius: 10px; padding: .75rem .875rem; }
 
+.ke-lomba { display: none; }
+
+/* Laptop: layar pembuka penuh, lalu daftar lomba 2 x 2 naik menutupinya */
 @media (min-width: 60rem) {
-  .halaman { display: grid; grid-template-columns: 47fr 53fr; }
-  .kepala { position: sticky; top: 0; height: 100vh; display: grid; align-content: center; padding: 2rem; }
-  .kepala::before { width: 50rem; right: -25rem; top: -14rem; }
-  .kepala .isi { max-width: 30rem; }
-  .daftar { padding: 3.5rem 3rem 4rem; }
-  .daftar .isi { max-width: 38rem; }
-  .angka { font-size: clamp(15rem, 25vw, 22rem); }
-  h1 { font-size: clamp(2.25rem, 3.1vw, 2.875rem); }
-  .foto { --tinggi: 14rem; }
+  .kepala { min-height: calc(100vh - 2.35rem); min-height: calc(100svh - 2.35rem); display: grid; align-items: center; padding: 2rem clamp(2.5rem, 5vw, 6rem); }
+  .kepala::before { width: max(56rem, 62vw); right: 0; top: 50%; margin: calc(max(56rem, 62vw) / -2) calc(max(56rem, 62vw) / -2) 0 0; }
+  .kepala .isi { width: 100%; max-width: 98rem; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 6rem); align-items: center; }
+  .angka { font-size: min(41vw, 88vh, 46rem); margin-left: -.04em; padding-right: .08em; }
+  .judul { max-width: 36rem; }
+  h1 { font-size: clamp(2.25rem, 3.7vw, 3.75rem); line-height: 1.1; margin-top: 0; }
+  .yayasan { margin-top: .875rem; font-size: 1.125rem; }
+  .ke-lomba {
+    display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.5rem; padding: .875rem 1.5rem; border-radius: 99px;
+    background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none; transition: background-color .25s;
+  }
+  .ke-lomba:hover { background: var(--green); }
+  .ke-lomba:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .daftar {
+    position: relative; min-height: 100vh; display: grid; align-items: center; padding: 3rem clamp(2.5rem, 5vw, 6rem);
+    background: linear-gradient(var(--paper) 45%, rgb(232 239 232 / 0)) 0 0 / 100% 20rem no-repeat, var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto;
+  }
+  .daftar .isi { width: 100%; max-width: 78rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; align-items: end; }
+  .ajakan { margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.5rem); text-wrap: balance; }
+  .catatan { grid-area: 1 / 2; justify-self: end; max-width: 27rem; margin: 0; padding: 0; background: none; }
+  .lomba { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.25rem; }
+  .lomba li { display: grid; }
+  .kartu { display: grid; grid-template-columns: 44% 1fr; min-height: clamp(15rem, 36vh, 20rem); }
+  .foto { height: auto; }
+  .foto img { position: absolute; inset: 0; height: var(--potong, 100%); object-position: var(--fokus-laptop, var(--fokus)); }
+  .foto::after { inset: 0 -1px 0 50%; background: linear-gradient(to left, var(--deep) 2%, rgb(18 57 42 / .6) 40%, rgb(18 57 42 / 0)); }
+  .teks { margin: 0; padding: 1.5rem 1.5rem 1.5rem .75rem; background: none; display: flex; flex-direction: column; }
+  .kartu h2 { margin-bottom: .25rem; }
+  .baris { flex: 1; flex-direction: column; align-items: flex-start; margin-top: .75rem; }
+}
+@media (min-width: 60rem) and (min-height: 36rem) {
+  .kepala { position: sticky; top: 0; }
+}
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pita div, .kepala::before { animation: none; }
@@ -110,6 +140,7 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 <main class="halaman">
   <header class="kepala"><div class="isi">
     <div class="angka" aria-hidden="true">89</div>
+    <div class="judul">
     <h1>Lomba Festival Milad Ma'ahid ke-89</h1>
     <p class="yayasan">Yayasan Pendidikan Islam Ma'ahid Kudus</p>
     <dl class="jadwal">
@@ -117,9 +148,12 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
       <div><dt>Paling lambat</dt><dd><time datetime="2027-01-15">15 Jan 2027</time></dd></div>
     </dl>
     <p class="kuota" id="kuota"><strong>Kuota terbatas.</strong> Daftarkan segera nama-nama terbaik sekolahmu.</p>
+    <a class="ke-lomba" href="#daftar">Lihat 4 lomba
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
+    </div>
   </div></header>
 
-  <section class="daftar"><div class="isi">
+  <section class="daftar" id="daftar"><div class="isi">
     <p class="ajakan" id="ajakan"></p>
     <ul class="lomba" id="lomba"></ul>
     <p class="catatan">Pendaftaran diisi oleh pendamping. Link grup WhatsApp lomba muncul setelah formulir terkirim.</p>
@@ -129,9 +163,9 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 <script src="links.js"></script>
 <script>
 const LOMBA = [
-  { id: "lcc", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak, maksimal 2 tim per lembaga.", fokus: "50% 72%" },
+  { id: "lcc", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak, maksimal 2 tim per lembaga.", fokus: "50% 72%", laptop: "--potong:120%;--fokus-laptop:58% 0" },
   { id: "futsal", nama: "Futsal", ket: "Turnamen Futsal", jenjang: "SD/MI", aturan: "Maksimal 10 pemain per tim, 2 tim per lembaga.", fokus: "50% 45%" },
-  { id: "tahfidz", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%" },
+  { id: "tahfidz", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%", laptop: "--potong:122%;--fokus-laptop:0 0" },
   { id: "dai", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
 ];
 
@@ -152,7 +186,7 @@ function tampilkan(kini) {
     const link = selesai ? "" : (FORM[l.id] || "").trim();
     const label = link ? "Daftar" : selesai ? "Ditutup" : "Segera dibuka";
     const [awal, akhir] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : ['<div class="kartu tutup"', "</div>"];
-    return `<li>${awal} style="--fokus:${l.fokus}">
+    return `<li>${awal} style="--fokus:${l.fokus};${l.laptop || ""}">
       <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
       <div class="teks"><h2>${l.nama}</h2>
       <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
