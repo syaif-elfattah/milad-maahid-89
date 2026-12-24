@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pendaftaran Lomba Festival Milad Ma'ahid ke-89</title>
-<meta name="description" content="Daftar LCC, Futsal, Tahfidz, dan Lomba Da'i Cilik di Lomba Festival Milad Ma'ahid ke-89, Yayasan Pendidikan Islam Ma'ahid Kudus.">
+<meta name="description" content="Daftar LCC, Futsal, Tahfidz, dan Lomba Da'i Cilik di Lomba Festival Milad Ma'ahid ke-89, Yayasan Pendidikan Islam Ma'ahid Kudus. Pendaftaran 25 Desember 2026 sampai 15 Januari 2027.">
 <meta property="og:title" content="Pendaftaran Lomba Festival Milad Ma'ahid ke-89">
-<meta property="og:description" content="LCC SMP/MTs. Futsal, Tahfidz, dan Lomba Da'i Cilik SD/MI.">
+<meta property="og:description" content="LCC SMP/MTs. Futsal, Tahfidz, dan Lomba Da'i Cilik SD/MI. Pendaftaran 25 Desember 2026 sampai 15 Januari 2027.">
 <meta name="theme-color" content="#12392a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2312392a'/><text x='16' y='22' font-family='Georgia' font-weight='700' font-size='17' fill='%23f2f6f1' text-anchor='middle'>89</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,12 @@ body { background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--san
 }
 h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing: -.015em; text-wrap: balance; margin-top: .5rem; }
 .yayasan { margin-top: .5rem; font-weight: 500; }
+
+.jadwal { display: inline-grid; grid-template-columns: auto auto; margin-top: 1.375rem; background: var(--deep); color: var(--white); border-radius: 12px; }
+.jadwal div { padding: .75rem 1.125rem .8125rem; }
+.jadwal div + div { border-left: 1px solid rgb(246 250 245 / .22); }
+.jadwal dt { font-size: .8125rem; }
+.jadwal dd { margin: 0; font: 600 1.25rem/1.25 var(--serif); color: var(--gold); white-space: nowrap; }
 
 .daftar { background: var(--paper) url(img/kisi-terang.svg) 50% .75rem / 7.5rem auto; padding: 1.75rem 1.125rem 3rem; }
 .ajakan { margin-bottom: .875rem; font: 600 1.375rem/1.2 var(--serif); }
@@ -103,10 +109,14 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     <div class="angka" aria-hidden="true">89</div>
     <h1>Lomba Festival Milad Ma'ahid ke-89</h1>
     <p class="yayasan">Yayasan Pendidikan Islam Ma'ahid Kudus</p>
+    <dl class="jadwal">
+      <div><dt>Pendaftaran dibuka</dt><dd><time datetime="2026-12-25">25 Des 2026</time></dd></div>
+      <div><dt>Paling lambat</dt><dd><time datetime="2027-01-15">15 Jan 2027</time></dd></div>
+    </dl>
   </div></header>
 
   <section class="daftar"><div class="isi">
-    <p class="ajakan">Pilih lomba untuk mendaftar</p>
+    <p class="ajakan" id="ajakan"></p>
     <ul class="lomba" id="lomba"></ul>
     <p class="catatan">Pendaftaran diisi oleh pendamping. Link grup WhatsApp lomba muncul setelah formulir terkirim.</p>
   </div></section>
@@ -121,18 +131,34 @@ const LOMBA = [
   { id: "dai", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
 ];
 
-document.getElementById("lomba").innerHTML = LOMBA.map(l => {
-  const link = (FORM[l.id] || "").trim();
-  const [buka, tutup] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : [`<div class="kartu tutup"`, "</div>"];
-  return `<li>${buka} style="--fokus:${l.fokus}">
-    <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
-    <div class="teks"><h2>${l.nama}</h2>
-    <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
-    <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${link ? "Daftar" : "Segera dibuka"}</span></div></div>
-  ${tutup}</li>`;
-}).join("");
+// Jadwal dalam WIB. Tutup = awal 16 Januari, jadi 15 Januari masih bisa mendaftar seharian.
+const BUKA = new Date("2026-12-25T00:00:00+07:00");
+const TUTUP = new Date("2027-01-16T00:00:00+07:00");
 
-document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span>".repeat(16);
+function tampilkan(kini) {
+  const belum = kini < BUKA, selesai = kini >= TUTUP;
+  const sisa = Math.ceil((TUTUP - kini) / 864e5);
+  document.getElementById("ajakan").textContent =
+    belum ? "Pendaftaran dibuka 25 Desember" :
+    selesai ? "Pendaftaran sudah ditutup" :
+    sisa === 1 ? "Hari ini hari terakhir mendaftar" :
+    sisa <= 7 ? `Pilih lomba, tinggal ${sisa} hari lagi` : "Pilih lomba untuk mendaftar";
+
+  document.getElementById("lomba").innerHTML = LOMBA.map(l => {
+    const link = belum || selesai ? "" : (FORM[l.id] || "").trim();
+    const label = link ? "Daftar" : belum ? "Dibuka 25 Des" : selesai ? "Ditutup" : "Segera dibuka";
+    const [awal, akhir] = link ? [`<a class="kartu" href="${link}"`, "</a>"] : ['<div class="kartu tutup"', "</div>"];
+    return `<li>${awal} style="--fokus:${l.fokus}">
+      <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
+      <div class="teks"><h2>${l.nama}</h2>
+      <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
+      <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${label}</span></div></div>
+    ${akhir}</li>`;
+  }).join("");
+}
+tampilkan(new Date());
+
+document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span>".repeat(8);
 </script>
 </body>
 </html>
