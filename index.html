@@ -200,7 +200,7 @@ const LOMBA = [
   { id: "lcc", kapan: "23 Januari 2027", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak, maksimal 2 tim per lembaga.", fokus: "50% 72%", laptop: "--potong:120%;--fokus-laptop:58% 0" },
   { id: "futsal", kapan: "23–24 Januari 2027", nama: "Futsal", ket: "Turnamen Futsal", jenjang: "SD/MI", aturan: "Maksimal 10 pemain per tim, 2 tim per lembaga. Biaya Rp25.000 per tim.", fokus: "50% 45%" },
   { id: "tahfidz", kapan: "23 Januari 2027", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%", laptop: "--potong:122%;--fokus-laptop:0 0" },
-  { id: "dai", kapan: "23 Januari 2027", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
+  { id: "dai", acara: "Final", kapan: "23 Januari 2027", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
 ];
 
 // Jadwal dalam WIB. Tutup = awal 16 Januari, jadi 15 Januari masih bisa mendaftar seharian.
@@ -224,7 +224,7 @@ function tampilkan(kini) {
       <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
       <div class="teks"><h2>${l.nama}</h2>
       <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
-      <p class="kapan">Pelaksanaan <strong>${l.kapan}</strong></p>
+      <p class="kapan">${l.acara || "Pelaksanaan"} <strong>${l.kapan}</strong></p>
       <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${label}</span></div></div>
     ${akhir}</li>`;
   }).join("");
