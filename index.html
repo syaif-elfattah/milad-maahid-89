@@ -82,6 +82,8 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 .teks { position: relative; margin-top: -2.25rem; padding: 0 1.125rem 1.125rem; background: linear-gradient(to right, var(--deep) 55%, rgb(18 57 42 / 0)) 0 2.25rem no-repeat; }
 .kartu h2 { font: 600 2.125rem/1.1 var(--serif); letter-spacing: -.01em; }
 .jenjang { font-weight: 600; color: var(--gold); }
+.kapan { margin-top: .125rem; font-size: .9375rem; }
+.kapan strong { font-weight: 600; }
 .baris { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: .375rem; }
 .aturan { font-size: .9375rem; line-height: 1.4; text-wrap: balance; }
 .tombol { flex: none; background: var(--gold); color: var(--deep); font-weight: 600; padding: .625rem 1.25rem; border-radius: 99px; transition: background-color .25s; }
@@ -92,6 +94,20 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 }
 a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 .catatan { margin-top: 1.25rem; font-size: .9375rem; background: var(--paper); border-radius: 10px; padding: .75rem .875rem; }
+
+/* Pembayaran futsal */
+.bayar { margin-top: 1.25rem; display: grid; gap: 1.25rem; background: var(--gold); border-radius: 14px; padding: 1.25rem 1.125rem; }
+.bayar h2 { font: 600 1.625rem/1.2 var(--serif); margin-bottom: .375rem; }
+.bayar strong { font-weight: 600; }
+.rekening { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; margin: .25rem 0; font-weight: 600; }
+.rekening strong { font: 600 1.75rem/1.2 var(--serif); font-variant-numeric: lining-nums; letter-spacing: .01em; }
+.rekening button { font: 600 .9375rem/1 var(--sans); color: var(--ink); background: none; border: 1.5px solid var(--ink); border-radius: 99px; padding: .625rem 1rem; min-width: 5.75rem; cursor: pointer; }
+.rekening button:hover { background: var(--ink); color: var(--white); }
+.kontak { list-style: none; padding: 0; margin-top: .625rem; display: grid; gap: .5rem; }
+.kontak a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; background: var(--deep); color: var(--white); text-decoration: none; font-weight: 600; border-radius: 10px; padding: .75rem 1rem; transition: background-color .25s; }
+.kontak a:hover { background: var(--green); }
+.kontak span { font-weight: 400; }
+.bayar :is(a, button):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .ke-lomba {
   display: inline-flex; align-items: center; gap: .625rem; margin-top: 1.25rem; padding: .875rem 1.5rem; border-radius: 99px;
@@ -118,6 +134,7 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .ajakan { margin: 0; font-size: clamp(1.75rem, 2.6vw, 2.5rem); text-wrap: balance; }
   .catatan { grid-area: 1 / 2; justify-self: end; max-width: 27rem; margin: 0; padding: 0; background: none; }
   .lomba { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 1.25rem; }
+  .bayar { grid-column: 1 / -1; margin: 0; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; padding: 1.75rem; }
   .lomba li { display: grid; }
   .kartu { display: grid; grid-template-columns: 44% 1fr; min-height: clamp(15rem, 36vh, 20rem); }
   .foto { height: auto; }
@@ -159,16 +176,31 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     <p class="ajakan" id="ajakan"></p>
     <ul class="lomba" id="lomba"></ul>
     <p class="catatan">Pendaftaran diisi oleh pendamping. Link grup WhatsApp lomba muncul setelah formulir terkirim.</p>
+    <section class="bayar" id="pembayaran" aria-labelledby="judul-bayar">
+      <div>
+        <h2 id="judul-bayar">Pembayaran futsal</h2>
+        <p>Rp25.000 per tim, transfer ke:</p>
+        <p class="rekening"><span>BSI</span> <strong id="rekening">7194818337</strong> <button type="button" id="salin">Salin</button></p>
+        <p>a.n. <strong>Muhammad Bakhrul Ilmi</strong></p>
+      </div>
+      <div>
+        <p>Setelah transfer, konfirmasi lewat WhatsApp ke salah satu:</p>
+        <ul class="kontak">
+          <li><a href="https://wa.me/6285714622873">Ustadz Irham <span>0857-1462-2873</span></a></li>
+          <li><a href="https://wa.me/6285228490625">Ustadz Saiful <span>0852-2849-0625</span></a></li>
+        </ul>
+      </div>
+    </section>
   </div></section>
 </main>
 
 <script src="links.js"></script>
 <script>
 const LOMBA = [
-  { id: "lcc", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak, maksimal 2 tim per lembaga.", fokus: "50% 72%", laptop: "--potong:120%;--fokus-laptop:58% 0" },
-  { id: "futsal", nama: "Futsal", ket: "Turnamen Futsal", jenjang: "SD/MI", aturan: "Maksimal 10 pemain per tim, 2 tim per lembaga.", fokus: "50% 45%" },
-  { id: "tahfidz", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%", laptop: "--potong:122%;--fokus-laptop:0 0" },
-  { id: "dai", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
+  { id: "lcc", kapan: "23 Januari 2027", nama: "LCC", ket: "Lomba Cerdas Cermat", jenjang: "SMP/MTs", aturan: "Satu tim 3 anak, maksimal 2 tim per lembaga.", fokus: "50% 72%", laptop: "--potong:120%;--fokus-laptop:58% 0" },
+  { id: "futsal", kapan: "23–24 Januari 2027", nama: "Futsal", ket: "Turnamen Futsal", jenjang: "SD/MI", aturan: "Maksimal 10 pemain per tim, 2 tim per lembaga. Biaya Rp25.000 per tim.", fokus: "50% 45%" },
+  { id: "tahfidz", kapan: "23 Januari 2027", nama: "Tahfidz", ket: "Hafalan Al-Qur'an", jenjang: "SD/MI", aturan: "Maksimal 2 peserta. Satu kali pengisian per lembaga.", fokus: "50% 55%", laptop: "--potong:122%;--fokus-laptop:0 0" },
+  { id: "dai", kapan: "23 Januari 2027", nama: "Lomba Da'i Cilik", ket: "Pidato", jenjang: "SD/MI", aturan: "Satu formulir untuk satu anak. Lembaga boleh mengisi lagi.", fokus: "50% 12%" },
 ];
 
 // Jadwal dalam WIB. Tutup = awal 16 Januari, jadi 15 Januari masih bisa mendaftar seharian.
@@ -192,13 +224,26 @@ function tampilkan(kini) {
       <div class="foto"><img src="img/${l.id}.jpg" alt=""></div>
       <div class="teks"><h2>${l.nama}</h2>
       <p>${l.ket} <span class="jenjang">${l.jenjang}</span></p>
+      <p class="kapan">Pelaksanaan <strong>${l.kapan}</strong></p>
       <div class="baris"><p class="aturan">${l.aturan}</p><span class="tombol">${label}</span></div></div>
     ${akhir}</li>`;
   }).join("");
 }
 tampilkan(new Date());
 
-document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span><span>Kuota terbatas</span>".repeat(8);
+document.getElementById("pita").innerHTML = "<span>Lomba Festival Milad Ma'ahid ke-89</span><span>Pendaftaran 25 Desember 2026 sampai 15 Januari 2027</span><span>Pelaksanaan 23 Januari 2027, futsal 23–24 Januari 2027</span><span>Kuota terbatas</span>".repeat(8);
+
+document.getElementById("salin").addEventListener("click", async e => {
+  const tombol = e.currentTarget, nomor = document.getElementById("rekening");
+  try {
+    await navigator.clipboard.writeText(nomor.textContent);
+    tombol.textContent = "Tersalin";
+  } catch {
+    getSelection().selectAllChildren(nomor);   // browser menolak: nomornya disorot, tinggal disalin
+    tombol.textContent = "Tersorot";
+  }
+  setTimeout(() => tombol.textContent = "Salin", 2000);
+});
 
 // Tinggi layar pembuka, dipakai untuk menentukan kapan ia mulai diam
 const kepala = document.querySelector(".kepala");
