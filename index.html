@@ -50,7 +50,7 @@ body { background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--san
 
 /* Angka 89 berisi foto-foto festival tahun lalu */
 .angka {
-  font: 700 clamp(9.5rem, min(66vw, 50vh - 7rem), 22rem)/.86 var(--serif);
+  font: 700 clamp(8.5rem, min(66vw, 50vh - 8.5rem), 22rem)/.86 var(--serif);
   letter-spacing: -.055em; margin-left: -.03em; font-variant-numeric: lining-nums;
   color: transparent; background: var(--green) url(img/mosaik.jpg) 50% 35% / 125% auto;
   -webkit-background-clip: text; background-clip: text;
@@ -62,6 +62,8 @@ h1 { font: 600 clamp(1.75rem, 7.6vw, 2.375rem)/1.14 var(--serif); letter-spacing
 .jadwal { display: inline-grid; grid-template-columns: auto auto; margin-top: 1.375rem; background: var(--deep); color: var(--white); border-radius: 12px; }
 .jadwal div { padding: .75rem 1.125rem .8125rem; }
 .jadwal div + div { border-left: 1px solid rgb(246 250 245 / .22); }
+/* Di HP jadi baris sendiri, di layar lebar jadi kolom ketiga */
+.jadwal .acara { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: .5rem 1.125rem .625rem; border-left: 0; border-top: 1px solid rgb(246 250 245 / .22); }
 .jadwal dt { font-size: .8125rem; }
 .jadwal dd { margin: 0; font: 600 1.25rem/1.25 var(--serif); color: var(--gold); white-space: nowrap; }
 
@@ -144,6 +146,10 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .kartu h2 { margin-bottom: .25rem; }
   .baris { flex: 1; flex-direction: column; align-items: flex-start; margin-top: .75rem; }
 }
+@media (min-width: 75rem) {
+  .jadwal { grid-template-columns: repeat(3, auto); }
+  .jadwal .acara { grid-column: auto; display: block; padding: .75rem 1.125rem .8125rem; border-top: 0; border-left: 1px solid rgb(246 250 245 / .22); }
+}
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
@@ -165,6 +171,7 @@ a.kartu:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     <dl class="jadwal">
       <div><dt>Pendaftaran dibuka</dt><dd><time datetime="2026-12-25">25 Des 2026</time></dd></div>
       <div><dt>Paling lambat</dt><dd><time datetime="2027-01-15">15 Jan 2027</time></dd></div>
+      <div class="acara"><dt>Pelaksanaan lomba</dt><dd>23–24 Jan 2027</dd></div>
     </dl>
     <p class="kuota" id="kuota"><strong>Kuota terbatas.</strong> Daftarkan segera nama-nama terbaik sekolahmu.</p>
     <a class="ke-lomba" href="#daftar">Lihat 4 lomba
